@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="5.5 5.5 53 53" width="64" height="64" role="img" aria-label="G1 Ctrl">
-  <!-- dimOS app icon set: Unitree G1 head in 3/4 view, traced from a photo; neon face ring and light bar; the neon from the theme (--dimos-desktop--icon--primary, --dimos-desktop--icon--secondary, fainter glow when --dimos-desktop--mode--dark is 0), today's colors as the fallbacks -->
+  <!-- dimOS app icon set: Unitree G1 head in 3/4 view, traced from a photo; neon face ring and light bar; the neon from the theme (icon primary, icon secondary, fainter glow when mode dark is 0), today's colors as the fallbacks -->
   <defs>
     <linearGradient id="helm" gradientUnits="userSpaceOnUse" x1="20" y1="8" x2="48" y2="30"><stop offset="0" stop-color="#9aa3b4"/><stop offset=".5" stop-color="#555d6c"/><stop offset="1" stop-color="#262a33"/></linearGradient>
     <linearGradient id="dark" gradientUnits="userSpaceOnUse" x1="0" y1="28" x2="0" y2="62"><stop offset="0" stop-color="#3c4352"/><stop offset="1" stop-color="#191c24"/></linearGradient>
