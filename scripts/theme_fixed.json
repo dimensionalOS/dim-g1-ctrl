@@ -1,0 +1,9 @@
+[
+    {
+        "file": "icon.svg",
+        "match": "",
+        "class": "b",
+        "token": "icon.* (the new format's app-icon vars: light/dark, primary, secondary)",
+        "reason": "app icon"
+    }
+]
