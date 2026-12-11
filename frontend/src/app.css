@@ -20,7 +20,7 @@ body {
 .stage {
     position: fixed;
     inset: 0;
-    background: var(--scene-bg, var(--bg));
+    background: var(--dimos-desktop--view--bg, var(--dimos-desktop--primary--bg--page));
 }
 .cam-wrap {
     position: absolute;
@@ -120,11 +120,11 @@ body {
 .vel {
     min-width: 128px;
     padding: 6px 9px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 1px solid var(--dimos-desktop--line--normal);
+    border-radius: var(--dimos-desktop--effect--radius-md);
 }
 .vel.on {
-    border-color: var(--primary);
+    border-color: var(--dimos-desktop--primary--fg--accent);
 }
 .dpad {
     display: grid;
@@ -157,7 +157,7 @@ body {
     position: absolute;
     inset: 0;
     z-index: 7;
-    background: color-mix(in srgb, var(--bg) 50%, transparent);
+    background: color-mix(in srgb, var(--dimos-desktop--primary--bg--page) 50%, transparent);
 }
 @media (max-width: 820px) {
     .stage {
@@ -218,23 +218,23 @@ body {
     display: grid;
     place-items: center;
     padding: 16px;
-    background: color-mix(in srgb, var(--danger) 30%, transparent);
+    background: color-mix(in srgb, var(--dimos-desktop--primary--fg--danger) 30%, transparent);
 }
 .overheat {
     width: min(520px, 100%);
-    border: 2px solid var(--danger);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    color: var(--fg);
-    box-shadow: var(--shadow-lg);
+    border: 2px solid var(--dimos-desktop--primary--fg--danger);
+    border-radius: var(--dimos-desktop--effect--radius-lg);
+    background: var(--dimos-desktop--primary--bg--panel);
+    color: var(--dimos-desktop--primary--fg--normal);
+    box-shadow: var(--dimos-desktop--effect--shadow-lg);
 }
 .overheat > header {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 14px 16px 0;
-    color: var(--danger);
-    font: 600 22px var(--display);
+    color: var(--dimos-desktop--primary--fg--danger);
+    font: 600 22px var(--dimos-desktop--font--display);
 }
 .overheat-body {
     padding: 12px 16px 4px;
@@ -268,27 +268,27 @@ body {
     transform-origin: bottom center;
     transition: scale 0.4s;
     padding: 4px 12px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--dimos-desktop--effect--radius-sm);
     border: 1px solid currentColor;
-    background: color-mix(in srgb, var(--bg) 70%, transparent);
-    font: 600 14px var(--mono);
+    background: color-mix(in srgb, var(--dimos-desktop--primary--bg--page) 70%, transparent);
+    font: 600 14px var(--dimos-desktop--font--mono);
     white-space: nowrap;
 }
 .motor-heat.blue {
-    color: var(--info);
+    color: var(--dimos-desktop--primary--fg--info);
 }
 .motor-heat.yellow {
-    color: var(--warn);
+    color: var(--dimos-desktop--primary--fg--warn);
 }
 .motor-heat.red {
-    color: var(--danger);
+    color: var(--dimos-desktop--primary--fg--danger);
 }
 .motor-heat.pulse {
     animation: motor-heat-pulse 1s ease-in-out infinite;
 }
 @keyframes motor-heat-pulse {
     50% {
-        background: color-mix(in srgb, currentColor 35%, var(--bg));
+        background: color-mix(in srgb, currentColor 35%, var(--dimos-desktop--primary--bg--page));
     }
 }
 
@@ -302,7 +302,7 @@ body {
     gap: 0.5ch;
     overflow: hidden;
     white-space: nowrap;
-    font-family: var(--mono);
+    font-family: var(--dimos-desktop--font--mono);
     font-variant-numeric: tabular-nums;
 }
 .topbar .chip .fit {

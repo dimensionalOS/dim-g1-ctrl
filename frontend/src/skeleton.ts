@@ -1,7 +1,8 @@
 // The robot drawn from its own encoders: a jointed skeleton (dimos's g1.urdf ships no meshes), posed from the encoder
-// angles + IMU roll/pitch, as a layer of a dimos-react Scene3D. Colors are theme tokens, re-read on a theme change.
+// angles + IMU roll/pitch, as a layer of a dimos-react Scene3D. Colors are the theme's values (onTheme), re-read on a theme change.
 import { useEffect } from "react"
 import * as THREE from "three"
+import { onTheme } from "dimos-react"
 import { cssColor, useLayer, useViewer } from "dimos-react/three"
 import { JOINTS } from "./joints.ts"
 
@@ -57,12 +58,10 @@ function createSkeleton(): SkeletonLayer {
     root.updateMatrixWorld(true)
     const bounds = new THREE.Box3().setFromObject(root)
     root.position.z = Number.isFinite(bounds.min.z) ? -bounds.min.z : 0.79
-    const theme = () => {
-        segment.color.copy(cssColor("var(--muted-fg)"))
-        jointDot.color.copy(cssColor("var(--primary)"))
-    }
-    theme()
-    addEventListener("dimos-react-theme", theme)
+    const offTheme = onTheme(({ values }) => {
+        segment.color.copy(cssColor(values["--dimos-desktop--primary--fg--muted"]?.css))
+        jointDot.color.copy(cssColor(values["--dimos-desktop--primary--fg--accent"]?.css))
+    })
     return {
         root,
         pose(q, rpy) {
@@ -79,7 +78,7 @@ function createSkeleton(): SkeletonLayer {
             }
         },
         dispose() {
-            removeEventListener("dimos-react-theme", theme)
+            offTheme()
             root.traverse((object) => (object as THREE.Mesh).geometry?.dispose())
             segment.dispose()
             jointDot.dispose()

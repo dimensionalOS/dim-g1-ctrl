@@ -252,7 +252,7 @@ if (name && SECTIONS[name]) {
         "api/state": section.state,
         "api/commands": { commands: section.commands ?? COMMANDS },
         "api/camera/stream": () => mjpegResponse(),
-        "/gateways/desktop/info/apps": [],
+        "/gateways/desktop/info/apps": [], // dimos-yaml-check: ignore (a stub route for the theme-test page)
         "POST /gateways/desktop/ui/notifications": { id: "n1" },
     })
     setSocketMessages({
@@ -299,10 +299,10 @@ if (name && SECTIONS[name]) {
         el.style.height = "auto"
     }
     root.innerHTML = Object.entries(SECTIONS).map(([id, s]) =>
-        `<section class="tt-section"><h2 style="box-sizing:border-box;width:100vw;padding:16px;margin:0;white-space:normal;overflow-wrap:anywhere;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted-fg)">${s.title} · <code>${id}</code></h2>` +
+        `<section class="tt-section"><h2 style="box-sizing:border-box;width:100vw;padding:16px;margin:0;white-space:normal;overflow-wrap:anywhere;font:600 12px var(--dimos-desktop--font--body);text-transform:uppercase;letter-spacing:.1em;color:var(--dimos-desktop--primary--fg--muted)">${s.title} · <code>${id}</code></h2>` +
         `<iframe loading="lazy" title="${id}" src="?section=${id}${
             skin ? `&skin=${skin}` : ""
-        }" style="display:block;width:100%;height:900px;border:0;border-top:1px solid var(--border)"></iframe></section>`
+        }" style="display:block;width:100%;height:900px;border:0;border-top:1px solid var(--dimos-desktop--line--normal)"></iframe></section>`
     ).join("")
     markOverviewReady()
 }
