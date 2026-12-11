@@ -2,7 +2,18 @@
 // skin. ?section=<name> shows one full-window section; without it every section is stacked (each in its own frame).
 // the stand-ins (clock, network) are installed before any app module runs: the app's modules are imported below,
 // dynamically, after stubs.ts has run
-import { clickAll, element, frame, mjpegResponse, NOW, resetStorage, setRoutes, setSocketMessages } from "./stubs.ts"
+import {
+    clickAll,
+    element,
+    frame,
+    markOverviewReady,
+    markReady,
+    mjpegResponse,
+    NOW,
+    resetStorage,
+    setRoutes,
+    setSocketMessages,
+} from "./stubs.ts"
 import "../app.css"
 import type { CommandInfo, RobotState } from "../types.ts"
 
@@ -267,7 +278,13 @@ if (name && SECTIONS[name]) {
                 )
             }
         }
-        document.documentElement.dataset.themeTestReady = "1"
+        // drawn: the camera's first frame (when the camera is claimed and up), the lidar cloud, then the 3D views' next paint
+        const camera = section.platform?.jetson !== false && section.state.devices.camera === true &&
+            section.state.devices.cameraClaimed
+        await markReady(() =>
+            (!camera || !!document.querySelector(".cam-wrap.live")) &&
+            (!section.lidar || document.body.innerText.includes("6k pts"))
+        )
     })()
 } else {
     // every section, each in its own frame (the App fills its window)
@@ -283,4 +300,5 @@ if (name && SECTIONS[name]) {
             skin ? `&skin=${skin}` : ""
         }" style="display:block;width:100%;height:900px;border:0;border-top:1px solid var(--border)"></iframe></section>`
     ).join("")
+    markOverviewReady()
 }
