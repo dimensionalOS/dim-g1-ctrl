@@ -159,8 +159,12 @@ type Section = {
 
 const lidarClaimedOff = { ...STATE.devices, lidarClaimed: false, lidar: null, cameraClaimed: false, camera: null }
 
-/** folds Speed, Robot, Attitude and Health, so the left column's pose and lidar views are in sight */
-const FOLD_TELEMETRY = [1, 2, 3, 4].map((n) => `.left-col > :nth-child(${n}) .dr-panel-toggle`)
+/** folds Speed, Robot, Attitude and Health, so the left column's pose and lidar views are in sight; on a phone (the
+ * column is a drawer there) opens it first */
+const FOLD_TELEMETRY = [
+    ...(matchMedia("(max-width: 820px)").matches ? ['[data-ui="top.panels"]'] : []),
+    ...[1, 2, 3, 4].map((n) => `.left-col > :nth-child(${n}) .dr-panel-toggle`),
+]
 
 export const SECTIONS: Record<string, Section> = {
     operator: { title: "Operator: camera, telemetry panels, pose, lidar, drive pad, dock", state: STATE, lidar: true },
