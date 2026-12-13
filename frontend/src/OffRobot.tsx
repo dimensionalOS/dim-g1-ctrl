@@ -1,6 +1,7 @@
 // G1 Ctrl drives the robot from its onboard Jetson. On any other machine (api/platform) the page is this short guide
 // instead of the dashboard, unless the simulator is on or the helper is up on the robot's LAN (a remote session).
 import { useEffect, useState } from "react"
+import { useInDesktopShell } from "./inDesktopShell.ts"
 import { call } from "./api.ts"
 import { Alert, AppShell, Button, Card, CodeBlock, Row, Stepper, TopBar } from "dimos-react"
 import type { RobotState } from "./types.ts"
@@ -41,12 +42,13 @@ export function Gate({ children }: { children: React.ReactNode }) {
 }
 
 function OffRobot({ onSimulate }: { onSimulate: () => void }) {
+    const framed = useInDesktopShell()
     const [error, setError] = useState<string | null>(null)
     const simulate = () =>
         call("PUT", "api/simulator", { enabled: true }).then(onSimulate, (e) => setError(String(e?.message ?? e)))
     return (
         <AppShell
-            topBar={window.parent === window ? <TopBar title="G1 Ctrl" icon="robot" /> : undefined}
+            topBar={!framed ? <TopBar title="G1 Ctrl" icon="robot" /> : undefined}
             className="off-robot"
         >
             <div className="off-robot-body">

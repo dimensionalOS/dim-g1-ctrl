@@ -185,14 +185,7 @@ export function MotorHeat({ celsius, joint }: { celsius?: number | null; joint?:
 
 /** The page has the user's focus: this document, or Desktop's shell around it (a Steam Deck user never clicks in). */
 function pageHasFocus(): boolean {
-    if (document.hasFocus()) {
-        return true
-    }
-    try {
-        return globalThis.top !== globalThis.self && !!globalThis.top?.document.hasFocus()
-    } catch {
-        return false
-    }
+    return document.hasFocus() || document.documentElement.hasAttribute("data-dimos-shell-focused")
 }
 
 /** The gamepad (gamepad.ts has the rules): polled at 60 Hz; zeroed on blur, a hidden page, disconnect. `joy`: the raw

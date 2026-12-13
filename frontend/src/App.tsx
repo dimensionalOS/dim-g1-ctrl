@@ -4,6 +4,7 @@
 //   keyboard: W/S forward·back  A/D turn  Q/E strafe  Shift boost  Space E-STOP  / action search
 //   gamepad (gamepad.ts): left stick drive/strafe, right stick turn, LT/RB boost, B or LT+RT stop, hold B squat
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useInDesktopShell } from "./inDesktopShell.ts"
 import {
     AttitudeIndicator,
     Badge,
@@ -63,6 +64,7 @@ const message = (error: unknown) => (error instanceof Error ? error.message : St
 const deviceTone = (up: boolean | null | undefined) => (up === true ? "ok" : up === false ? "danger" : "off")
 
 export function App() {
+    const framed = useInDesktopShell()
     const toast = useToast()
     const [state, setState] = useState<RobotState | null>(null)
     const [commands, setCommands] = useState<CommandInfo[]>([])
@@ -765,7 +767,7 @@ export function App() {
                     onClick={() => setPanelsOpen((open: boolean) => !open)}
                 />
                 {/* inside Desktop, its window bar already shows the app's icon and name */}
-                {window.parent === window && <Text className="brand">G1 Ctrl</Text>}
+                {!framed && <Text className="brand">G1 Ctrl</Text>}
                 <Badge dot tone={helperReady ? "ok" : "danger"} className="chip chip-link">
                     <span className="fit">{state ? linkLabel : "Connecting…"}</span>
                 </Badge>
