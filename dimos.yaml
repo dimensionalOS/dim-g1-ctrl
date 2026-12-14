@@ -1,33 +1,8 @@
 title: G1 Ctrl
-spec-version: v1.10 # the dimos.yaml spec version this file follows
+spec-version: v1.9 # the dimos.yaml spec version this file follows
 theme: 2 # /theme.css without the old short names: this app uses only --dimos-desktop--… names
 version: "0.4.1" # this app's own version (its latest release tag)
 uses:
-  "@css":
-    - --dim-inset-bottom
-    - --dim-inset-left
-    - --dim-inset-right
-    - --dim-inset-top
-    - --dimos-desktop--effect--radius-lg
-    - --dimos-desktop--effect--radius-md
-    - --dimos-desktop--effect--radius-sm
-    - --dimos-desktop--effect--shadow-lg
-    - --dimos-desktop--font--body
-    - --dimos-desktop--font--display
-    - --dimos-desktop--font--mono
-    - --dimos-desktop--icon--primary
-    - --dimos-desktop--icon--secondary
-    - --dimos-desktop--line--normal
-    - --dimos-desktop--mode--dark
-    - --dimos-desktop--primary--bg--page
-    - --dimos-desktop--primary--bg--panel
-    - --dimos-desktop--primary--fg--accent
-    - --dimos-desktop--primary--fg--danger
-    - --dimos-desktop--primary--fg--info
-    - --dimos-desktop--primary--fg--muted
-    - --dimos-desktop--primary--fg--normal
-    - --dimos-desktop--primary--fg--warn
-    - --dimos-desktop--view--bg
   # where recordings go is the dimos gateway's to say (its {path}), not ours: the backend asks it once at start
   "@dimos-gateway": [GET history/recordings]
   "@desktop-gateway":
